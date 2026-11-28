@@ -1,0 +1,243 @@
+{
+  "settings": {
+    "name": "Muhammad Saad Zeb",
+    "logo": "< SaadZeb />",
+    "email": "msaadzeb@gmail.com",
+    "phone": "+92 345 9698777",
+    "phoneHref": "tel:+923459698777",
+    "whatsappUrl": "https://wa.me/923459698777",
+    "resumeUrl": "/msaadzeb_FrontE_cv.pdf",
+    "resumeLabel": "Download Resume",
+    "socials": [
+      {
+        "name": "GitHub",
+        "icon": "BsGithub",
+        "url": "https://github.com/MuhammadSaadZeb18"
+      },
+      {
+        "name": "LinkedIn",
+        "icon": "BsLinkedin",
+        "url": "https://www.linkedin.com/in/muhammad-saad-zeb-951329381/"
+      }
+    ],
+    "navigation": [
+      {
+        "name": "Skills",
+        "href": "/#skills"
+      },
+      {
+        "name": "Work",
+        "href": "/#work"
+      },
+      {
+        "name": "Services",
+        "href": "/#services"
+      },
+      {
+        "name": "About",
+        "href": "/#about"
+      },
+      {
+        "name": "Contact",
+        "href": "/#contact"
+      },
+      {
+        "name": "Projects",
+        "href": "/projects"
+      }
+    ]
+  },
+  "hero": {
+    "title": "Hi, I am Muhammad Saad Zeb.",
+    "description": "Frontend Developer with 2+ years of experience building responsive, high-performance websites and web applications using React.js, Next.js, and TypeScript. Skilled in developing cross-platform mobile applications with React Native and Expo, integrating REST APIs, and creating reusable UI components. Proficient in using AI-assisted development tools to accelerate implementation, debugging, and refactoring while maintaining code quality.",
+    "imageUrl": "/cms-fallback/author.png",
+    "imageAlt": "Muhammad Saad Zeb",
+    "imageWidth": 990,
+    "imageHeight": 1011
+  },
+  "about": {
+    "heading": "ABOUT ME",
+    "title": "I am a front-end developer from Peshawar, Pakistan with a Computer Science background.",
+    "paragraphs": [
+      "I enjoy learning new technologies, improving my workflow, and building clean, user-focused interfaces. Outside of development, Ilove playing cricket and exploring anything that sparks creativity.",
+      "I specialize in building responsive and user-friendly web applications using React, Next.js, TailwindCSS, and TypeScript. I enjoy turning complex problems into simple, elegant interfaces",
+      "I’ve contributed to several projects that have reached thousands of users, including e-commerce platforms and interactive dashboards."
+    ],
+    "imageUrl": "/cms-fallback/aut.png",
+    "imageAlt": "Muhammad Saad Zeb",
+    "imageWidth": 944,
+    "imageHeight": 1061
+  },
+  "headings": {
+    "projects": "FEATURED PROJECTS",
+    "projectsIntro": "Here are some of the selected projects that showcase my passion for front-end development.",
+    "allProjects": "My Projects",
+    "skills": "SKILLS",
+    "experience": "EXPERIENCE",
+    "services": "SERVICES",
+    "education": "EDUCATION"
+  },
+  "labels": {
+    "projectInfo": "PROJECT INFO",
+    "year": "YEAR",
+    "role": "ROLE",
+    "liveDemo": "LIVE DEMO",
+    "viewDetails": "see modal",
+    "screenshots": "Screenshots",
+    "technologies": "Technologies",
+    "noProjects": "No projects found.",
+    "whatsapp": "Chat on WhatsApp",
+    "call": "Call now",
+    "toggleMenu": "Toggle Menu",
+    "modalYear": "Year",
+    "modalRole": "Role",
+    "modalLiveDemo": "Live Demo",
+    "closeProject": "Close project details"
+  },
+  "footer": {
+    "heading": "LET'S CONNECT",
+    "greeting": "Say hello at",
+    "intro": "I am always open to new opportunities and collaborations.",
+    "contactHeading": "Contact Info",
+    "socialHeading": "Follow Me",
+    "location": "Peshawar, Pakistan",
+    "copyright": "All rights reserved."
+  },
+  "seo": {
+    "title": "Muhammad Saad Zeb ? Frontend Developer Portfolio",
+    "description": "Frontend Developer with 2+ years of experience building responsive, high-performance websites and web applications using React.js, Next.js, and TypeScript."
+  },
+  "skills": [
+    {
+      "name": "JavaScript",
+      "icon": "FaJs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "SiTypescript"
+    },
+    {
+      "name": "React",
+      "icon": "FaReact"
+    },
+    {
+      "name": "Next.js",
+      "icon": "SiNextdotjs"
+    },
+    {
+      "name": "Vue.js",
+      "icon": "SiVuedotjs"
+    },
+    {
+      "name": "React Native",
+      "icon": "FaReact"
+    },
+    {
+      "name": "Expo",
+      "icon": "SiExpo"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "SiTailwindcss"
+    },
+    {
+      "name": "React Query",
+      "icon": "SiReactquery"
+    },
+    {
+      "name": "Material UI",
+      "icon": "SiMui"
+    },
+    {
+      "name": "Node.js",
+      "icon": "SiNodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "SiExpress"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "SiMongodb"
+    },
+    {
+      "name": "Git",
+      "icon": "FaGitAlt"
+    },
+    {
+      "name": "Figma",
+      "icon": "SiFigma"
+    },
+    {
+      "name": "AI Integrations",
+      "icon": "FaRobot"
+    },
+    {
+      "name": "Complex API Integrations",
+      "icon": "AiOutlineApi"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Frontend Developer",
+      "company": "Khan Home Digital Solutions",
+      "logo": "/khan_home_logo.png",
+      "location": "Full-time — Islamabad, Pakistan — On-site",
+      "duration": "Jun 2026 – Present",
+      "points": [
+        "Develop and maintain responsive, high-performance e-commerce websites using React.js, Next.js, and TypeScript.",
+        "Build cross-platform mobile applications using React Native and Expo, delivering consistent shopping experiences across web and mobile.",
+        "Develop admin dashboards for managing products, inventory, categories, orders, and business operations.",
+        "Integrate REST APIs to connect storefronts, mobile applications, and dashboards with backend services.",
+        "Collaborate with designers and backend engineers to deliver new features, optimize performance, and maintain reusable UI components."
+      ]
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "Swift Roc",
+      "logo": "/swift_roc_logo.png",
+      "location": "Full-time — Peshawar, Pakistan — Remote",
+      "duration": "Jan 2024 – Aug 2026",
+      "points": [
+        "Built scalable React.js and Next.js applications for international clients.",
+        "Developed an interactive admin dashboard featuring real-time analytics and KPI visualization.",
+        "Created reusable component libraries that accelerated feature development.",
+        "Integrated REST APIs and optimized application performance using lazy loading and code splitting.",
+        "Delivered responsive, production-ready interfaces from Figma designs."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS Computer Science",
+      "institute": "FG College Peshawar",
+      "grade": "CGPA: 3.3",
+      "year": "2023 – 2027",
+      "icon": "FaGraduationCap"
+    },
+    {
+      "degree": "FSC (Computer Science)",
+      "institute": "Islamia College Peshawar",
+      "grade": "77.7%",
+      "year": "2023",
+      "icon": "FaSchool"
+    }
+  ],
+  "services": [
+    {
+      "title": "Front-End Development",
+      "description": "Building fast, responsive, and visually appealing websites using React.js, Next.js, and modern UI frameworks like Tailwind CSS.",
+      "icon": "FaReact"
+    },
+    {
+      "title": "UI / UX Implementation",
+      "description": "Converting Figma designs into pixel-perfect front-end code with attention to user experience and design consistency.",
+      "icon": "FaFigma"
+    },
+    {
+      "title": "Responsive Design",
+      "description": "Ensuring websites look and work great across all screen sizes — from large desktops to mobile devices — with fluid layouts and modern breakpoints.",
+      "icon": "FaMobileAlt"
+    }
+  ]
+}

@@ -1,7 +1,11 @@
+"use client";
+import { usePortfolio } from "@/content/PortfolioProvider";
+
 export default function Loading() {
+  const { headings } = usePortfolio();
   return (
     <div className="p-8 Seccontainer my-[10rem]!">
-      <h2 className="gradient">My Projects</h2>
+      <h2 className="gradient">{headings.allProjects}</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {Array.from({ length: 6 }).map((_, i) => (

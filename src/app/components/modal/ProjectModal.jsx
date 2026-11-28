@@ -1,39 +1,29 @@
  "use client";
 
 import React from "react";
+import { usePortfolio } from "@/content/PortfolioProvider";
 import Image from "next/image";
 import { HiXMark } from "react-icons/hi2";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
-const ModalSlider = ({ images }) => {
+const ModalSlider = ({ images = [], label }) => {
   const [current, setCurrent] = React.useState(0);
   const length = images.length;
-  const intervalRef = React.useRef(null);
-
   React.useEffect(() => {
-    startAutoSlide();
-    return () => stopAutoSlide();
-  }, []);
-
-  const startAutoSlide = () => {
-    stopAutoSlide();
-    intervalRef.current = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % length);
-    }, 2000);
-  };
-
-  const stopAutoSlide = () => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-  };
+    setCurrent(0);
+    if (length < 2) return;
+    const timer = setInterval(() => setCurrent((previous) => (previous + 1) % length), 2000);
+    return () => clearInterval(timer);
+  }, [length]);
+  if (!length) return null;
 
   return (
     <div
       className="relative w-full overflow-hidden rounded-xl group"
-      onMouseEnter={startAutoSlide}
     >
       <h6 className="mb-4 font-semibold text-lg text-yellow-200">
-        Screenshots
+        {label}
       </h6>
 
       <div
@@ -59,6 +49,7 @@ const ModalSlider = ({ images }) => {
 };
 
 const ProjectModal = ({ project, onClose }) => {
+  const { labels } = usePortfolio();
   return (
     <AnimatePresence>
       {project && (
@@ -93,6 +84,7 @@ const ProjectModal = ({ project, onClose }) => {
 
               <motion.button
                 onClick={onClose}
+                aria-label={labels.closeProject}
                 className="cursor-pointer text-white hover:text-red-400 transition"
                 whileHover={{ scale: 1.2 }}
               >
@@ -119,7 +111,7 @@ const ProjectModal = ({ project, onClose }) => {
                 }}
               >
                 <p className="text-stone-400">{project.description}</p>
-                <ModalSlider images={project.images} />
+                <ModalSlider images={project.images} label={labels.screenshots} />
               </motion.div>
 
               {/* RIGHT: INFO */}
@@ -132,18 +124,18 @@ const ProjectModal = ({ project, onClose }) => {
               >
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <h6 className="text-stone-300 font-semibold">Year</h6>
+                    <h6 className="text-stone-300 font-semibold">{labels.modalYear}</h6>
                     <p>{project.year}</p>
                   </div>
                   <div>
-                    <h6 className="text-stone-300 font-semibold">Role</h6>
+                    <h6 className="text-stone-300 font-semibold">{labels.modalRole}</h6>
                     <p>{project.role}</p>
                   </div>
                 </div>
 
                 <div>
                   <h5 className="mb-2 text-stone-300 font-semibold">
-                    Technologies
+                    {labels.technologies}
                   </h5>
                   <div className="flex flex-wrap gap-3">
                     {project.technologies.map((tech, i) => (
@@ -171,7 +163,7 @@ const ProjectModal = ({ project, onClose }) => {
                     target="_blank"
                     className="px-6 py-2 rounded-2Sm  border-2 border-yellow-200 font-semibold"
                   >
-                    Live Demo
+                    {labels.modalLiveDemo}
                   </Link>
                 </div>
               </motion.div>

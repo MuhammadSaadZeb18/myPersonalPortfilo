@@ -1,19 +1,14 @@
 "use client";
 import Link from "next/link";
 import React, { useState } from "react";
+import { usePortfolio } from "@/content/PortfolioProvider";
 import { HiBars2, HiXMark } from "react-icons/hi2";
 
 const Header = () => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const navLinks = [
-    { name: "Skills", href: "#skills" },
-    { name: "Work", href: "#work" },
-    { name: "Services", href: "#services" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" },
-    { name: "Projects", href: "/projects" },
-  ];
+  const { settings, labels } = usePortfolio();
+  const navLinks = settings.navigation;
 
   const toggleMobileNav = () => setMobileNavOpen((prev) => !prev);
 
@@ -23,7 +18,7 @@ const Header = () => {
         {/* Logo */}
         <Link href={"/"}>
           <h4 className="font-bold text-2xl md:text-3xl gradient">
-            {"< SaadZeb />"}
+           {"<MSaadZeb/>"}
           </h4>
         </Link>
         {/* Desktop Nav */}
@@ -40,7 +35,8 @@ const Header = () => {
         <button
           className="sm:hidden text-white z-100 cursor-pointer"
           onClick={toggleMobileNav}
-          aria-label="Toggle Menu"
+          aria-label={labels.toggleMenu}
+          aria-expanded={mobileNavOpen}
         >
           {mobileNavOpen ? <HiXMark size={28} /> : <HiBars2 size={28} />}
         </button>
