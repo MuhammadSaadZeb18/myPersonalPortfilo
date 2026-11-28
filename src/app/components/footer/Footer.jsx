@@ -1,12 +1,14 @@
 "use client";
 import React from "react";
+import { usePortfolio } from "@/content/PortfolioProvider";
 import { motion } from "framer-motion";
-import { BsGithub, BsLinkedin, BsTwitter } from "react-icons/bs";
+import SocialLinks from "@/content/SocialLinks";
 import { MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 import Button from "../ui/Button";
 import { HiArrowDownOnSquare } from "react-icons/hi2";
 
 const Footer = () => {
+  const { settings, footer } = usePortfolio();
   return (
     <footer
       id="contact"
@@ -19,7 +21,7 @@ const Footer = () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        LET&apos;S CONNECT
+        {footer.heading}
       </motion.h2>
 
       {/* Footer Grid */}
@@ -32,15 +34,15 @@ const Footer = () => {
           transition={{ duration: 0.6 }}
         >
           <p className="text-gray-300">
-            Say hello at{" "}
+            {footer.greeting}{" "}
             <span className="text-yellow-200 font-medium">
-              msaadzeb@gmail.com
+              {settings.email}
             </span>
-            <br />I am always open to new opportunities and collaborations.
+            <br />{footer.intro}
           </p>
 
-          {/* Download Resume */}
-          <a href="/res.pdf" download>
+          {/* {settings.resumeLabel} */}
+          <a href={settings.resumeUrl} download>
             <Button
               icon={
                 <HiArrowDownOnSquare
@@ -61,18 +63,18 @@ const Footer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <h6 className="">Contact Info</h6>
+          <h6 className="">{footer.contactHeading}</h6>
           <div className="flex items-center gap-3">
             <MdEmail size={26} className="text-yellow-200" />
-            <p className="text-gray-300">msaadzeb@gmail.com</p>
+            <p className="text-gray-300">{settings.email}</p>
           </div>
           <div className="flex items-center gap-3">
             <MdPhone size={26} className="text-yellow-200" />
-            <p className="text-gray-300">+92 345 9698777</p>
+            <p className="text-gray-300">{settings.phone}</p>
           </div>
           <div className="flex items-center gap-3">
             <MdLocationOn size={26} className="text-yellow-200" />
-            <p className="text-gray-300">Peshawar, Pakistan</p>
+            <p className="text-gray-300">{footer.location}</p>
           </div>
         </motion.div>
 
@@ -83,28 +85,10 @@ const Footer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <h6 className="">Follow Me</h6>
+          <h6 className="">{footer.socialHeading}</h6>
           <div className="flex gap-5">
-            <a
-              href="https://github.com/MuhammadSaadZeb18"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BsGithub
-                className="text-yellow-200 hover:scale-110 transition-all"
-                size={30}
-              />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/muhammad-saad-zeb-951329381/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BsLinkedin
-                className="text-yellow-200 hover:scale-110 transition-all"
-                size={30}
-              />
-            </a>
+            <SocialLinks />
+
           </div>
         </motion.div>
       </div>
@@ -116,8 +100,7 @@ const Footer = () => {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        &copy; {new Date().getFullYear()} Muhammad Saad Zeb. All rights
-        reserved.
+        &copy; {new Date().getFullYear()} {settings.name}. {footer.copyright}
       </motion.p>
     </footer>
   );

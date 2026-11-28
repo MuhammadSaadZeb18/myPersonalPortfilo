@@ -1,17 +1,19 @@
 "use client";
 
 import React from "react";
+import { usePortfolio } from "@/content/PortfolioProvider";
 import { motion } from "framer-motion";
 import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
 
 const FloatingContactButtons = () => {
+  const { settings, labels } = usePortfolio();
   return (
     <div className="fixed right-6 bottom-6 z-[60] flex flex-col gap-3">
       <motion.a
-        href="https://wa.me/923459698777"
+        href={settings.whatsappUrl}
         target="_blank"
         rel="noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={labels.whatsapp}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
@@ -23,8 +25,8 @@ const FloatingContactButtons = () => {
       </motion.a>
 
       <motion.a
-        href="tel:03459698777"
-        aria-label="Call now"
+        href={settings.phoneHref}
+        aria-label={labels.call}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.08 }}

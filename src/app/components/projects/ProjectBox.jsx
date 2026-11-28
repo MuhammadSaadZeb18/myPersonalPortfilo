@@ -1,4 +1,6 @@
+"use client";
 import React from "react";
+import { usePortfolio } from "@/content/PortfolioProvider";
 import CusLink from "../ui/Link";
 import { HiArrowUpRight } from "react-icons/hi2";
 import Image from "next/image";
@@ -6,6 +8,7 @@ import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/motion";
 
 const ProjectBox = (props) => {
+  const { labels } = usePortfolio();
   const isReverse = props.index % 2 !== 0;
 
   return (
@@ -27,7 +30,7 @@ const ProjectBox = (props) => {
 
         <Image
           src={props.img}
-          alt="project"
+          alt={props.title}
           className="rounded-Md relative z-10"
           width={500}
           height={600}
@@ -46,18 +49,18 @@ const ProjectBox = (props) => {
         <p>{props.description}</p>
 
         <div>
-          <h6 className="font-normal">PROJECT INFO</h6>
+          <h6 className="font-normal">{labels.projectInfo}</h6>
           <div className="w-full bg-zinc-700 h-[1px] my-5"></div>
 
           <div className="flex items-center justify-between">
-            <h6 className="font-normal">YEAR</h6>
+            <h6 className="font-normal">{labels.year}</h6>
             <p>{props.year}</p>
           </div>
 
           <div className="w-full bg-zinc-700 h-[1px] my-5"></div>
 
           <div className="flex items-center justify-between">
-            <h6 className="font-normal">ROLE</h6>
+            <h6 className="font-normal">{labels.role}</h6>
             <p>{props.role}</p>
           </div>
 
@@ -66,7 +69,7 @@ const ProjectBox = (props) => {
 
         <div className="flex gap-6">
           <CusLink icon={<HiArrowUpRight />} path={props.path}>
-            LIVE DEMO
+            {labels.liveDemo}
           </CusLink>
 
           <motion.button
@@ -74,7 +77,7 @@ const ProjectBox = (props) => {
             whileHover={{ x: 6 }}
             onClick={props.onClick}
           >
-            see modal
+            {labels.viewDetails}
           </motion.button>
         </div>
       </motion.div>

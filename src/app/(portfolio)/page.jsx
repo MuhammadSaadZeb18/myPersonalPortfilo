@@ -1,14 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
-import FadeSection from "../app/components/common/FadeSection";
+import FadeSection from "@/app/components/common/FadeSection";
 
-import About from "./components/about/About";
-import Education from "./components/education/Education";
-import Experience from "./components/experience/Experience";
-import Hero from "./components/Hero/Hero";
-import Projects from "./components/projects/Projects";
-import Services from "./components/services/Services";
-import Skills from "./components/skills/Skills";
+import About from "@/app/components/about/About";
+import Education from "@/app/components/education/Education";
+import Experience from "@/app/components/experience/Experience";
+import Hero from "@/app/components/Hero/Hero";
+import Projects from "@/app/components/projects/Projects";
+import Services from "@/app/components/services/Services";
+import Skills from "@/app/components/skills/Skills";
 
 export default function Home() {
   return (

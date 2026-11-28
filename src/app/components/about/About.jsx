@@ -1,23 +1,20 @@
+"use client";
 import React from "react";
+import { usePortfolio } from "@/content/PortfolioProvider";
 import { motion } from "framer-motion";
 import Button from "../ui/Button";
 import { HiArrowDownOnSquare } from "react-icons/hi2";
 import aut from "../../assets/aut.png";
 import Image from "next/image";
 
-const content = [
-  "I enjoy learning new technologies, improving my workflow, and building clean, user-focused interfaces. Outside of development, Ilove playing cricket and exploring anything that sparks creativity.",
-  "I specialize in building responsive and user-friendly web applications using React, Next.js, TailwindCSS, and TypeScript. I enjoy turning complex problems into simple, elegant interfaces",
-  "I’ve contributed to several projects that have reached thousands of users, including e-commerce platforms and interactive dashboards.",
-];
-
 const About = () => {
+  const { about, settings } = usePortfolio();
   return (
     <div
       id="about"
       className="Seccontainer scroll-mt-28 mt-20 mb-20 flex flex-col gap-16"
     >
-      <h2 className="gradient">ABOUT ME</h2>
+      <h2 className="gradient">{about.heading}</h2>
 
       {/* Content Card */}
       <div className="flex flex-col mdM:flex-row border  border-white/10 gap-10 mdM:items-center">
@@ -27,12 +24,9 @@ const About = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
         >
-          <h5>
-            I am a front-end developer from Peshawar, Pakistan with a Computer
-            Science background.
-          </h5>
+          <h5>{about.title}</h5>
 
-          {content.map((p) => (
+          {about.paragraphs.map((p) => (
             <motion.p
               key={p}
               initial={{ opacity: 0, y: 20 }}
@@ -43,9 +37,9 @@ const About = () => {
             </motion.p>
           ))}
 
-          {/* Download Resume Button */}
+          {/* {settings.resumeLabel} Button */}
           <motion.a
-            href="/res.pdf"
+            href={settings.resumeUrl}
             download
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -82,8 +76,10 @@ const About = () => {
             }}
           >
             <Image
-              src={aut}
-              alt="myImghere"
+              src={about.imageUrl || aut}
+              width={about.imageWidth || 1000}
+              height={about.imageHeight || 1200}
+              alt={about.imageAlt}
               className="rounded-xl h-[500px] sm:h-[500px] w-full object-contain "
               priority
             />

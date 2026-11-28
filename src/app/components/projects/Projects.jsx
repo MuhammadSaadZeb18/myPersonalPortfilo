@@ -5,14 +5,15 @@ import ProjectBox from "./ProjectBox";
 import ProjectModal from "../modal/ProjectModal";
 import { motion } from "framer-motion";
 import { fadeUp, stagger } from "@/lib/motion";
-import data from "../../data/data.json";
+import { usePortfolio } from "@/content/PortfolioProvider";
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
-  const projects = data.projectsData || [];
+  const { projects: allProjects, headings, labels } = usePortfolio();
+  const projects = allProjects.filter((project) => project.featured);
 
   if (!projects.length)
-    return <p className="text-center py-10">No projects found.</p>;
+    return <p className="text-center py-10">{labels.noProjects}</p>;
 
   return (
     <motion.div
@@ -24,15 +25,14 @@ const Projects = () => {
       viewport={{ once: false }}
     >
       <motion.h2 variants={fadeUp} className="gradient">
-        FEATURED PROJECTS
+        {headings.projects}
       </motion.h2>
 
       <motion.p variants={fadeUp}>
-        Here are some of the selected projects that showcase my passion for
-        front-end development.
+        {headings.projectsIntro}
       </motion.p>
 
-      {projects.slice(0, 3).map((p, i) => (
+      {projects.map((p, i) => (
         <ProjectBox
           key={p.title || i}
           index={i}
