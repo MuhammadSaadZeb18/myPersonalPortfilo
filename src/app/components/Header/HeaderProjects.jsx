@@ -11,7 +11,7 @@ const HeaderProjects = () => {
       <div className="container h-28 flex items-center justify-between">
         {/* Logo */}
         <Link href={"/"}>
-          <h4 className="font-bold text-2xl md:text-3xl gradient">{settings.logo}</h4>
+          <h4 className="font-bold text-2xl md:text-3xl gradient">    {"<MSaadZeb/>"}</h4>
         </Link>
       </div>
     </header>
